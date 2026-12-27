@@ -8,7 +8,7 @@ dynamic = ["version"]
 description = 'Control API for the LumenPnP'
 readme = "README.md"
 requires-python = ">=3.9"
-license = {text = "MPLv2"}
+license = {text = "MPL-2.0"}
 keywords = []
 authors = [
   { name = "Stephen Hawes", email = "sphawes@gmail.com" },
@@ -16,23 +16,24 @@ authors = [
 classifiers = [
   "Development Status :: 4 - Beta",
   "Programming Language :: Python",
-  "Programming Language :: Python :: 3.8",
   "Programming Language :: Python :: 3.9",
   "Programming Language :: Python :: 3.10",
   "Programming Language :: Python :: 3.11",
   "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
   "Programming Language :: Python :: Implementation :: CPython",
   "Programming Language :: Python :: Implementation :: PyPy",
 ]
 dependencies = [
-  "pyserial",
-  "opencv-python"
+  "pyserial>=3.5",
+  "opencv-python>=4.5",
+  "pyobjc-framework-AVFoundation>=9.0; sys_platform == 'darwin'",
 ]
 
 [project.urls]
-Documentation = "https://github.com/unknown/leash#readme"
-Issues = "https://github.com/unknown/leash/issues"
-Source = "https://github.com/unknown/leash"
+Documentation = "https://github.com/opulo-inc/leash#readme"
+Issues = "https://github.com/opulo-inc/leash/issues"
+Source = "https://github.com/opulo-inc/leash"
 
 [tool.hatch.version]
 path = "src/leash/__about__.py"
@@ -47,7 +48,6 @@ dependencies = [
 ]
 
 [tool.hatch.envs.default.scripts]
-leash = "python3 -m src.leash.__init__"
 test = "pytest {args:tests}"
 test-cov = "coverage run -m pytest {args:tests}"
 cov-report = [
@@ -60,7 +60,7 @@ cov = [
 ]
 
 [[tool.hatch.envs.all.matrix]]
-python = ["3.8", "3.9", "3.10", "3.11", "3.12"]
+python = ["3.9", "3.10", "3.11", "3.12", "3.13"]
 
 [tool.hatch.envs.types]
 dependencies = [
@@ -87,3 +87,6 @@ exclude_lines = [
   "if __name__ == .__main__.:",
   "if TYPE_CHECKING:",
 ]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "tests"]
